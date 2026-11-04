@@ -1,121 +1,36 @@
-# ZX81 - Basic README
+# Basic Dignified: ZX-81
 
-ZX81 BASIC syntax highlighting for Visual Studio Code.
+Language support and build tasks for ZX-81 BASIC and Basic Dignified.
 
-Supports all reserved words from the ZX81 BASIC range.
+Configure `zx81-basic-dignified.badigPath` with the path to this installation's `badig.py`. The default task converts `.DZX` to `.AZX` and `.p`; the run task launches EightyOne using the path in `zx81/emulator_interface.ini`.
 
+The `.p` output is binary and is not associated with a text grammar.
 
-![Sample showing colorized code](images/basic.png)
+## Setup and Tasks
 
-Best results when also using a [ZX81 font](https://www.dafont.com/zx81.font) ;-)
+Install the included VSIX and configure `zx81-basic-dignified.badigPath`. Set `zx81-basic-dignified.pythonInterpreter` if your Python command is not `python`. Copy the supplied `.vscode/tasks.json` into your program workspace's `.vscode` folder.
 
-![Sample showing code with ZX81 code](images/zx81-font.png)
+- **Convert to ASCII:** convert unnumbered `.DZX` to `.AZX` without tokenization.
+- **Convert and Tokenize:** convert unnumbered `.DZX` to `.AZX` and `.p` (default build).
+- **Convert, Tokenize and Run:** convert `.DZX` and open the `.p` in EightyOne.
+- **Classic: Tokenize Only / Tokenize and Run:** tokenize a numbered `.AZX` without Dignified conversion, optionally launching EightyOne.
 
-## Basic
+The Dignified tasks also accept numbered listings in `.DZX` files, including Go81 `p2txt` output: jump targets become labels and a renumbered `.AZX` is generated, then tokenized, without modifying the source. Computed jump targets cannot be renumbered; use a classic task on an `.AZX` copy for those.
 
-### Statements
+## Literal Bytes and Go81 Listings
 
-```text
-AT,CLEAR,CLS,CONT,COPY,DIM,FAST,FOR,GOSUB,GOTO,IF,INPUT,
-LET,LIST,LLIST,LOAD,LPRINT,NEW,NEXT,PAUSE,PLOT,POKE,PRINT,
-RAND,REM,RETURN,RUN,SAVE,SCROLL,SLOW,STEP,STOP,TAB,THEN,TO,
-UNPLOT
+Both `.DZX` and `.AZX` support `\{XX}` for one literal byte, with exactly two hexadecimal digits in either case. Escapes work in code, strings, and `REM`; they do not change string or comment state. Invalid escapes report the line number.
+
+Valid hexadecimal escapes have a dedicated `constant.character.escape.hex` highlighting scope in code, strings and `REM`, taking precedence over Dignified labels. Both uppercase and lowercase hex digits are accepted.
+
+## Snippets
+
+`for-next`, `print-at`, `loop-label`, `if-goto`, `remtags` and `remx`. The `remx <line>,<count>[,<byte>]` command creates a long `REM` line for machine code, filled with the character `0` by default.
+
+```basic
+600 REM \{D8}\{D8}\{D8}END OF GAME\{D8}\{D8}\{D8}
 ```
 
-### Functions
+Use the classic task for numbered Go81 `p2txt` listings. If a number is immediately followed by `\{7E}`, provide the marker and all five hidden numeric bytes explicitly, for example `0\{7E}\{81}\{00}\{00}\{00}\{00}`. Full `.p` file identity is not guaranteed because the tokenizer rebuilds the system and data areas.
 
-```text
-ABS,ACS,ASN,ATN,CHR,CODE,COS,EXP,INKEY,INT,LEN,LN,
-PEEK,PI,RND,SGN,SIN,SQR,STR,TAN,TLS,USR,VAL
-```
-
-### Operators
-
-```text
-AND,NOT,OR
-```
-
-## Installation
-
-Launch VS Code Quick Open (**Ctrl+P**), paste the following commnand, and press Enter.
-
-```vscode
-ext install zx81basic
-```
-
-## Theme colors
-
-To change the colors to your liking, just edit `settings.json` global file and add:
-
-```
-"editor.tokenColorCustomizations": {
-        "textMateRules": [
-                {
-                    "scope": [
-                    "keyword.control.zx81basic"
-                    ],
-                    "settings": {
-                        "foreground": "#79f109",
-                        "fontStyle": "bold"
-                    }
-                },
-                {
-                    "scope": [
-                        "entity.name.function.zx81basic",
-                    ],
-                    "settings": {
-                        "foreground": "#e98707"
-                    }
-                },
-                {
-                    "scope": [
-                    "comment.line.zx81basic",
-                    ],
-                    "settings": {
-                        "foreground": "#008000",
-                    }
-                },
-                {
-                    "scope": [
-                        "keyword.operator.logical.zx81basic"
-                    ],
-                    "settings":{
-                        "foreground": "#8E8E8E",
-                    }
-                },
-                
-                
-                {
-                    "scope": [
-                        "variable.name.zx81basic"
-                    ],
-                    "settings": {
-                        "foreground": "#32bacc"
-                    }
-                },
-                {
-                    "scope": [
-                        "constant.numeric.zx81basic"
-                    ],
-                    "settings": {
-                        "foreground": "#ffffff"
-                    }
-                },
-                {
-                    "scope": [
-                        "string"
-                    ],
-                    "settings": {
-                        "foreground": "#c2995c"
-                    }
-                }
-                
-        ]
-    }
-```
-
-
-## Acknowledgments
-
-- This is just a port of the awesome [ZX-Basic](https://github.com/jsanjose/zxbasic-vscode) extension and [Amstrad-Basic](https://github.com/dfreniche/amstradbasic-vscode)
-
+See the [module guide](../../documentation/MODULE_TOOLS.md#zx-81-usage-and-byte-escapes), [installation guide](../../documentation/INSTALLATION.md), and [editor integration guide](../../documentation/IDE_TOOLS.md) for details.
