@@ -1,5 +1,11 @@
 # Basic Dignified: ZX-81
 
+> **This extension is retired.** ZX-81 BASIC support now lives in
+> [goBaDig](https://github.com/wilsonpilon/goBaDig), a single Go binary
+> with no Python dependency, covering MSX, ZX-81 and ZX Spectrum.
+> Install **BASIC for MSX, ZX-81, ZX-Spectrum** from the VS Code
+> Marketplace instead.
+
 Language support and build tasks for ZX-81 BASIC and Basic Dignified.
 
 Configure `zx81-basic-dignified.badigPath` with the path to this installation's `badig.py`. The default task converts `.DZX` to `.AZX` and `.p`; the run task launches EightyOne using the path in `zx81/emulator_interface.ini`.

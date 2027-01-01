@@ -1,12 +1,16 @@
 {
   "name": "zx81basic",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "publisher": "WilsonPilon",
   "author": "Wilson Pilon",
   "displayName": "ZX-81 Basic",
-  "description": "ZX-81 BASIC language support and build tasks for Basic Dignified",
+  "description": "RETIRED - see goBaDig. ZX-81 BASIC language support and build tasks for Basic Dignified",
   "homepage": "https://github.com/wilsonpilon/basic-dignified/tree/suporte-zx81",
   "icon":"icon.png",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/wilsonpilon/basic-dignified.git"
@@ -31,6 +35,7 @@
     "README.md",
     "LICENSE",
     "icon.png",
+    "extension.js",
     "config/**",
     "snippets/**",
     "syntaxes/**",
